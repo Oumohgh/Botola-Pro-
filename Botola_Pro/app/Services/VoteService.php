@@ -8,7 +8,7 @@ use Illuminate\Validation\ValidationException;
 
 class VoteService
 {
-    public function __construct(private readonly VoteRepository $voteRepository)
+    public function __construct(private  VoteRepository $voteRepository)
     {
     }
 

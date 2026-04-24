@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 class MatchService
 {
-    public function __construct(private readonly MatchRepository $matchRepository)
+    public function __construct(private MatchRepository $matchRepository)
     {
     }
 

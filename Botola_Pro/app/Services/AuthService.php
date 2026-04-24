@@ -9,7 +9,7 @@ use Illuminate\Validation\ValidationException;
 
 class AuthService
 {
-    public function __construct(private readonly AuthRepository $authRepository)
+    public function __construct(private  AuthRepository $authRepository)
     {
     }
 
