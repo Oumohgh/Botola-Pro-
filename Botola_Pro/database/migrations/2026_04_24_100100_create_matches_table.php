@@ -10,11 +10,9 @@ return new class extends Migration
     {
         Schema::create('matches', function (Blueprint $table) {
             $table->id();
-            $table->string('home_team');
-            $table->string('away_team');
-            $table->dateTime('kickoff_at');
-            $table->unsignedInteger('home_score')->default(0);
-            $table->unsignedInteger('away_score')->default(0);
+            $table->string('team_home');
+            $table->string('team_away');
+            $table->string('score')->default('0-0');
             $table->string('status')->default('scheduled');
             $table->timestamps();
         });
