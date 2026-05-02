@@ -21,5 +21,11 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Seed standings clubs used by /api/standings.
+        $this->call([
+            ClubSeeder::class,
+            FantasyScoringRuleSeeder::class,
+        ]);
     }
 }

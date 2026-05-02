@@ -9,9 +9,7 @@ use Illuminate\Validation\ValidationException;
 
 class AuthService
 {
-    public function __construct(private  AuthRepository $authRepository)
-    {
-    }
+    public function __construct(private AuthRepository $authRepository) {}
 
     public function register(array $data): User
     {
@@ -40,6 +38,6 @@ class AuthService
 
     public function logout(User $user): void
     {
-        $user->currentAccessToken()?->delete();
+        $user->currentAccessToken()->delete();
     }
 }

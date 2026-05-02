@@ -8,9 +8,7 @@ use Illuminate\Http\JsonResponse;
 
 class MatchController extends Controller
 {
-    public function __construct(private readonly MatchService $matchService)
-    {
-    }
+    public function __construct(private MatchService $matchService) {}
 
     public function index(): JsonResponse
     {

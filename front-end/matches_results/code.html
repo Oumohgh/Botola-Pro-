@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=Lexend:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#f4d9ff",
+                    "surface-variant": "#e0e3e6",
+                    "on-primary-fixed": "#2f004b",
+                    "secondary-fixed-dim": "#88d982",
+                    "on-tertiary-container": "#ff998a",
+                    "outline-variant": "#d0c2d3",
+                    "surface-tint": "#843ab4",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#a0f399",
+                    "primary": "#4e0078",
+                    "on-primary-fixed-variant": "#6a1b9a",
+                    "on-background": "#191c1e",
+                    "on-tertiary-fixed-variant": "#930000",
+                    "tertiary-fixed-dim": "#ffb4a8",
+                    "secondary-fixed": "#a3f69c",
+                    "surface-dim": "#d8dadd",
+                    "on-surface": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2d3133",
+                    "tertiary": "#680000",
+                    "secondary": "#1b6d24",
+                    "surface-container-low": "#f2f4f7",
+                    "outline": "#7f7383",
+                    "surface-container-high": "#e6e8eb",
+                    "on-error": "#ffffff",
+                    "surface-container": "#eceef1",
+                    "on-secondary-container": "#217128",
+                    "surface-container-highest": "#e0e3e6",
+                    "on-secondary-fixed-variant": "#005312",
+                    "on-primary-container": "#da9cff",
+                    "primary-container": "#6a1b9a",
+                    "on-surface-variant": "#4d4351",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#eff1f4",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#930000",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#410000",
+                    "background": "#f7f9fc",
+                    "primary-fixed-dim": "#e4b5ff",
+                    "on-secondary-fixed": "#002204",
+                    "surface": "#f7f9fc",
+                    "surface-bright": "#f7f9fc",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdad4",
+                    "inverse-primary": "#e4b5ff",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "xl": "64px",
+                    "base": "8px",
+                    "md": "24px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-caps": ["Lexend"],
+                    "stats-num": ["Lexend"]
+            },
+            "fontSize": {
+                    "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "stats-num": ["20px", {"lineHeight": "1", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .pulse-red {
+            box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(186, 26, 26, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-white/10 shadow-xl shadow-purple-900/5 transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center h-[72px] px-8 max-w-[1280px] mx-auto">
+<div class="text-2xl font-black text-purple-900 italic uppercase">Botola Pro INWI</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-inter tracking-tight font-medium text-slate-600 hover:text-purple-600 transition-colors" href="#">Home</a>
+<a class="font-inter tracking-tight font-medium text-slate-600 hover:text-purple-600 transition-colors" href="#">Fantasy</a>
+<a class="font-inter tracking-tight font-medium text-purple-600 border-b-2 border-purple-600 pb-1" href="#">Schedule</a>
+<a class="font-inter tracking-tight font-medium text-slate-600 hover:text-purple-600 transition-colors" href="#">Standings</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="transition-all duration-300 ease-in-out active:scale-95 px-6 py-2.5 rounded-lg bg-primary text-on-primary font-label-caps text-label-caps hover:shadow-lg hover:shadow-primary/20">Live Match</button>
+<button class="transition-all duration-300 ease-in-out active:scale-95 px-6 py-2.5 rounded-lg border border-primary text-primary font-label-caps text-label-caps hover:bg-primary/5">Tickets</button>
+</div>
+</div>
+</nav>
+<main class="flex-grow max-w-[1280px] mx-auto w-full px-8 py-lg">
+<!-- Header Section -->
+<header class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="font-display-xl text-display-xl text-primary mb-xs">Match Schedule</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Follow the 2024 Botola Pro INWI season. Live scores, upcoming fixtures, and detailed match analysis.</p>
+</div>
+<!-- Filters/Tabs -->
+<div class="flex p-1 bg-surface-container rounded-xl shadow-inner border border-outline-variant/30">
+<button class="px-6 py-2 rounded-lg font-label-caps text-label-caps bg-white text-primary shadow-sm">Upcoming</button>
+<button class="px-6 py-2 rounded-lg font-label-caps text-label-caps text-on-surface-variant hover:bg-white/50 transition-all">Live</button>
+<button class="px-6 py-2 rounded-lg font-label-caps text-label-caps text-on-surface-variant hover:bg-white/50 transition-all">Finished</button>
+</div>
+</header>
+<!-- Bento Grid Layout for Live & Featured -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-md mb-xl">
+<!-- Featured Live Match -->
+<div class="lg:col-span-8 group relative overflow-hidden rounded-xl glass-card p-lg flex flex-col justify-between min-h-[400px]">
+<div class="absolute inset-0 z-0 opacity-10 grayscale group-hover:grayscale-0 transition-all duration-700">
+<img alt="stadium" class="w-full h-full object-cover" data-alt="grand panoramic wide shot of a modern packed football stadium under stadium lights at night, cinematic atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCnRfn97BnopUgiTj86XFUO81QHiv6mzq0gH9HhLHEHnbrhz1EKTXkzTuo_Tinv4ZOh-5zm5s9Mo8T4ssyh4lYRfZIOfSR7HOFP5GY0Sxj5vkgIf3RzPPw07Aygo8Lx__ov7ZY3HP2Gvt4DyUwWvFMcMueRwZNKHNiHjE1pWrsaBqRzpv3jOGN0G45TVXeN9E5sjQRy-cjNWgAhs4NpmUGHZVxy5NqoAIbf8z6vOtQMuZDwk8axw39KfQ3YbqdYWe7X7WtC9Mu8tU"/>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-center mb-lg">
+<div class="flex items-center gap-xs px-3 py-1 bg-error rounded-full text-on-error font-label-caps text-[10px] uppercase tracking-widest pulse-red">
+<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                            Live Now
+                        </div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Stade Mohammed V, Casablanca</span>
+</div>
+<div class="flex items-center justify-center gap-xl py-lg">
+<div class="flex flex-col items-center gap-4 text-center">
+<div class="w-24 h-24 rounded-full bg-white shadow-lg p-4 flex items-center justify-center border border-outline-variant/20">
+<img alt="Raja CA" class="w-full object-contain" data-alt="minimalist professional crest for Raja Casablanca football club" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWJ9BSmoAlvhpjJtba18-tB-019VU2QwzbRs6qn8J0EsyWGJI3OosGGICURFQbNaOJcW1eA1haDNSfxV1LB_-wBQZvDShYXmWxndfGayALOhwB80eI26nsZCTaNNrnmQFWn5lj9jAiVlP0u0DGARHEAn9q-TcQpf_MqOS2T5rxy7YP2PBeQ6Mr1BDyBeEGdHQiRuAkyXeJE4HsC861dFy5xSjt9wYST9Jn-Imt9TlsFdcql8Nov3B732mxtj1fE_qgahikI_d2IvU"/>
+</div>
+<span class="font-headline-md text-headline-md text-primary">Raja CA</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="font-display-xl text-display-xl text-primary-container flex gap-4">
+<span class="font-stats-num">2</span>
+<span class="opacity-30">-</span>
+<span class="font-stats-num">1</span>
+</div>
+<span class="font-label-caps text-label-caps text-error bg-error-container px-4 py-1 rounded-full mt-4">68'</span>
+</div>
+<div class="flex flex-col items-center gap-4 text-center">
+<div class="w-24 h-24 rounded-full bg-white shadow-lg p-4 flex items-center justify-center border border-outline-variant/20">
+<img alt="Wydad AC" class="w-full object-contain" data-alt="minimalist professional crest for Wydad Casablanca football club" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrdLByiVoNQNSiw6l09RKtPBUiyb_GVYV96GqX7FenPdF8mMpRCcrd0ujS7zBaAy9X1Ntaf31ij_z8LVQED9QUaptj--_vifbYNb_zNt_oBQy6ZZv9vZNhagOY6y-gnPIcT7dW63mPTQfvylDn49LtjvvJ_7sFIhauYRDKJeOOCw_l0oG_olC9lW7_8rx3kL8QB3rwADRJmAIDFedmrWiYdyWousQL_cdutmgzBMIh609mrUImc2YOm0Bz6VS9yl_dtu7HBvW2O68"/>
+</div>
+<span class="font-headline-md text-headline-md text-primary">Wydad AC</span>
+</div>
+</div>
+</div>
+<div class="relative z-10 mt-auto border-t border-outline-variant/30 pt-md flex justify-between items-center">
+<div class="flex gap-4">
+<span class="font-label-caps text-[10px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="stadium">stadium</span> 45,000 Attendance
+                        </span>
+<span class="font-label-caps text-[10px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="cloud">cloud</span> 18°C Clear
+                        </span>
+</div>
+<button class="text-primary font-label-caps text-label-caps flex items-center gap-2 group-hover:gap-4 transition-all">
+                        View Live Stats <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Side Info/Next Up -->
+<div class="lg:col-span-4 flex flex-col gap-md">
+<div class="glass-card rounded-xl p-md flex-1">
+<h3 class="font-headline-md text-headline-md text-primary mb-md">League Snapshot</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="font-stats-num text-label-caps text-on-surface-variant">01</span>
+<span class="font-body-md font-bold">Raja CA</span>
+</div>
+<span class="font-stats-num text-sm">48 pts</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="font-stats-num text-label-caps text-on-surface-variant">02</span>
+<span class="font-body-md font-bold">AS FAR</span>
+</div>
+<span class="font-stats-num text-sm">45 pts</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="font-stats-num text-label-caps text-on-surface-variant">03</span>
+<span class="font-body-md font-bold">RS Berkane</span>
+</div>
+<span class="font-stats-num text-sm">41 pts</span>
+</div>
+</div>
+<button class="w-full mt-md py-3 text-primary border border-primary/20 rounded-lg font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all">Full Table</button>
+</div>
+<div class="bg-primary rounded-xl p-md text-on-primary flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-primary-container mb-1">NEXT BIG MATCH</span>
+<h4 class="font-headline-md text-headline-md mb-md">Classic de Rabat</h4>
+<div class="flex items-center justify-between text-sm opacity-90">
+<span>AS FAR vs FUS Rabat</span>
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Matches List -->
+<div class="mb-lg flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Upcoming Fixtures</h2>
+<div class="flex gap-2">
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md mb-xl">
+<!-- Match Card 1 -->
+<div class="glass-card rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary/5 transition-all group">
+<div class="bg-surface-container-high px-md py-2 flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">Sunday, 24 March • Round 24</span>
+<span class="font-label-caps text-[10px] text-primary bg-primary-fixed px-2 py-0.5 rounded">Upcoming</span>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-center mb-lg">
+<div class="flex flex-col items-center gap-2 w-1/3">
+<img alt="MAS Fes" class="w-12 h-12 object-contain" data-alt="professional football club crest for MAS Fes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeroC2Eei9dcyblIdD6KSf-SbnUNNKbMRh36uKPuraxvdDpFrXVP8hlX9ucA1NhRJ5BSnL16RWomeOTiwZjkLcv3dhqaFMoo0mhauXTopG5dNP_P2KYhmOEruNEae_AqaSwDTn3DkoqilcKNGh3o1_cdxym3OI5xjfBSKAj5UuPGaRLbQ39ShKRW-gkHSnkzgHY-70eeCK1auULF5GTYl3kmlVn95CRLpZOMZxLdX8qIAinCXMNOhQLcfwdMEQ5trbNudLvobEXWE"/>
+<span class="font-body-md font-bold text-center">MAS Fès</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-stats-num text-primary">19:00</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">LOCAL TIME</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-1/3">
+<img alt="Moghreb Tetouan" class="w-12 h-12 object-contain" data-alt="professional football club crest for Moghreb Tetouan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6owAFim_Ui9v5tLpC0B5GwySGkBN0hRsq7XZ4IWOBVzwuwVSJbRx-t3ZPDoW1IpZ8ddBfZJmkWfTMN-LAdGZSFrbL3cGEqAUDIBiqBqmViEJYQIguBk5fS2SwT4ZdM6O3UCwjiPRSTroYwJv6Ls0DUx_DcTC62ZLc2jTkYBhBfF_4434kHcDf8ppGBs1Qhqm8cTPXbdd2sfnwcTFJiuYcZmxviZCm7HIM_QoIp_W35qnzTGo6D0Kmj-g4FZ-Vk_rqMgugYYpEb2w"/>
+<span class="font-body-md font-bold text-center">MAT Tétouan</span>
+</div>
+</div>
+<div class="flex flex-col gap-sm border-t border-outline-variant/10 pt-md">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span class="text-xs">Stade Hassan II</span>
+</div>
+<button class="w-full py-2 bg-surface-container rounded-lg font-label-caps text-[11px] text-on-surface-variant group-hover:bg-primary group-hover:text-on-primary transition-all">Match Details</button>
+</div>
+</div>
+</div>
+<!-- Match Card 2 -->
+<div class="glass-card rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary/5 transition-all group">
+<div class="bg-surface-container-high px-md py-2 flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">Sunday, 24 March • Round 24</span>
+<span class="font-label-caps text-[10px] text-primary bg-primary-fixed px-2 py-0.5 rounded">Upcoming</span>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-center mb-lg">
+<div class="flex flex-col items-center gap-2 w-1/3">
+<img alt="SCCM" class="w-12 h-12 object-contain" data-alt="professional football club crest for SCC Mohammedia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxpkE9X7_lXZeCbw_aJim12UiiMyAKznJFh1mmH6hkaof-7nWX-OyJq9P77Y8h8FxIe_fmkzwSmfHRgXThk5-Zi3iPLJlG_ZXc2RJkCv4wEBMNe_D3vsbj7Ol6MtfNbUawGnEQ1VoogCBHJbPWpKdTAWYgMd8YS7FROTAb4P7dsfTSn4oD8eHdS1Q2SrfamzJq4js3I4LOFlWYkgorZ9Q9Gc4PzaQPcLrLwPDA32UPfou2sHfjpRkmQRta2r2r78pRG2prmVa1O9A"/>
+<span class="font-body-md font-bold text-center">SC Mohammédia</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-stats-num text-primary">21:00</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">LOCAL TIME</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-1/3">
+<img alt="Union Touarga" class="w-12 h-12 object-contain" data-alt="professional football club crest for Union Touarga" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApREiypDDlI1RrEg5LjEw5rCkA8_hhheqaiPOyistjwXFW9jYcecjwURW98meyOr5l1skET2aYOA_LV4LEDo92LleyVxlNr1gPfGyopjBSNGBOTY4rBioGOK3AnPBSd2gCQkLoejW3x7jChQfZq9eIEJs1zqjkl-oIyyUG6tlFfMifSdfA4atF2TE7yRU3i_gBTDcIvErQY7h-z3T3TV8jdfQS26eFULic1YUt1mO93OzTig4vL2t8HMWnMp_qnrofdRkznItmzgE"/>
+<span class="font-body-md font-bold text-center">US Touarga</span>
+</div>
+</div>
+<div class="flex flex-col gap-sm border-t border-outline-variant/10 pt-md">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span class="text-xs">Stade El Bachir</span>
+</div>
+<button class="w-full py-2 bg-surface-container rounded-lg font-label-caps text-[11px] text-on-surface-variant group-hover:bg-primary group-hover:text-on-primary transition-all">Match Details</button>
+</div>
+</div>
+</div>
+<!-- Match Card 3 -->
+<div class="glass-card rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary/5 transition-all group">
+<div class="bg-surface-container-high px-md py-2 flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">Monday, 25 March • Round 24</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded">Tickets Opening Soon</span>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-center mb-lg">
+<div class="flex flex-col items-center gap-2 w-1/3">
+<img alt="RS Berkane" class="w-12 h-12 object-contain" data-alt="professional football club crest for RS Berkane" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH0tto1WIaoGZOuvqLANK8d7g28e_OB039VG1zcViWfqoxri-HfzO1hqMILyIiHHUxfkUs-d54xYTwj_6TJhJ_M3reSsT8s2lrMqYhlJXTVmy5hy_FYkINclpDGoTgzgk2m65lL5VWkqp0X0a8n1i1JRyOi9rrqTjBDZAE3ncaNB6CuXpjsc4cCenVXE8c9NVEzZFMFlDe43dxFNhizDypbMZCv4nMBiShnYN0wcNFeJSaJczCq_78DuFY0opXoXTKdIn40R_VLOU"/>
+<span class="font-body-md font-bold text-center">RS Berkane</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-stats-num text-primary">22:00</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">LOCAL TIME</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-1/3">
+<img alt="Youssoufia Berrechid" class="w-12 h-12 object-contain" data-alt="professional football club crest for Youssoufia Berrechid" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1ejPLWbBfdNm5NipGaPAW2tJIEsnDrYUwca8gTCwlfh5ac5qAbsgU8x_HSFaE6cPXwkzTYZodIuv7vkXGUm7pDGEEBAzHbSLZaK6zvah7ntIv_qPMtSeG_ssCAa6KRz54FQK-EQVLW0NEMHJvDwcY9WgV33N2entmb90Xt1pYEsXGfb2YMkRfGlQepoY0n96SGYP6_t1FAYVvGqFmtk-WJlomwTAw8QfrDhDiiNFeLgCOdP-tePSnV0w-C40U67Z7SGy2qQJDOuI"/>
+<span class="font-body-md font-bold text-center">CAYB Berrechid</span>
+</div>
+</div>
+<div class="flex flex-col gap-sm border-t border-outline-variant/10 pt-md">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span class="text-xs">Stade Municipal de Berkane</span>
+</div>
+<button class="w-full py-2 bg-surface-container rounded-lg font-label-caps text-[11px] text-on-surface-variant group-hover:bg-primary group-hover:text-on-primary transition-all">Match Details</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t mt-auto bg-slate-50 border-slate-200">
+<div class="max-w-[1280px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col gap-2">
+<div class="text-lg font-bold text-slate-900">Botola Pro INWI</div>
+<p class="text-sm font-inter text-slate-500">© 2024 Botola Pro INWI. All Rights Reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-sm font-inter text-slate-500 hover:text-purple-500 hover:underline" href="#">Privacy Policy</a>
+<a class="text-sm font-inter text-slate-500 hover:text-purple-500 hover:underline" href="#">Terms of Service</a>
+<a class="text-sm font-inter text-slate-500 hover:text-purple-500 hover:underline" href="#">Contact Us</a>
+<a class="text-sm font-inter text-slate-500 hover:text-purple-500 hover:underline" href="#">Press Kit</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="public">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+</a>
+</div>
+</div>
+</footer>
+</body></html>

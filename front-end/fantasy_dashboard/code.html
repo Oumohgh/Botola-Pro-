@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=Lexend:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .pitch-gradient {
+            background: radial-gradient(circle at center, #2e7d32 0%, #1b5e20 100%);
+        }
+        .stats-border {
+            border-left: 4px solid #4e0078;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#f4d9ff",
+                        "surface-variant": "#e0e3e6",
+                        "on-primary-fixed": "#2f004b",
+                        "secondary-fixed-dim": "#88d982",
+                        "on-tertiary-container": "#ff998a",
+                        "outline-variant": "#d0c2d3",
+                        "surface-tint": "#843ab4",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#a0f399",
+                        "primary": "#4e0078",
+                        "on-primary-fixed-variant": "#6a1b9a",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed-variant": "#930000",
+                        "tertiary-fixed-dim": "#ffb4a8",
+                        "secondary-fixed": "#a3f69c",
+                        "surface-dim": "#d8dadd",
+                        "on-surface": "#191c1e",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "tertiary": "#680000",
+                        "secondary": "#1b6d24",
+                        "surface-container-low": "#f2f4f7",
+                        "outline": "#7f7383",
+                        "surface-container-high": "#e6e8eb",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eceef1",
+                        "on-secondary-container": "#217128",
+                        "surface-container-highest": "#e0e3e6",
+                        "on-secondary-fixed-variant": "#005312",
+                        "on-primary-container": "#da9cff",
+                        "primary-container": "#6a1b9a",
+                        "on-surface-variant": "#4d4351",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f4",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#930000",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#410000",
+                        "background": "#f7f9fc",
+                        "primary-fixed-dim": "#e4b5ff",
+                        "on-secondary-fixed": "#002204",
+                        "surface": "#f7f9fc",
+                        "surface-bright": "#f7f9fc",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdad4",
+                        "inverse-primary": "#e4b5ff",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "xl": "64px",
+                        "base": "8px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Lexend"],
+                        "stats-num": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "stats-num": ["20px", {"lineHeight": "1", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-purple-950/70 backdrop-blur-xl border-b border-white/10 shadow-xl shadow-purple-900/5 transition-all duration-300">
+<div class="flex justify-between items-center h-[72px] px-8 max-w-[1280px] mx-auto">
+<div class="text-2xl font-black text-purple-900 italic uppercase">Botola Pro INWI</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 hover:text-purple-600 transition-colors font-inter tracking-tight font-medium" href="#">Home</a>
+<a class="text-purple-600 border-b-2 border-purple-600 pb-1 font-inter tracking-tight font-medium" href="#">Fantasy</a>
+<a class="text-slate-600 hover:text-purple-600 transition-colors font-inter tracking-tight font-medium" href="#">Standings</a>
+<a class="text-slate-600 hover:text-purple-600 transition-colors font-inter tracking-tight font-medium" href="#">Schedule</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="transition-all duration-300 ease-in-out active:scale-95 text-purple-700 font-inter tracking-tight font-medium px-4 py-2 hover:bg-purple-50/50 rounded-lg">Tickets</button>
+<button class="transition-all duration-300 ease-in-out active:scale-95 bg-primary-container text-white px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-purple-900/20">Live Match</button>
+</div>
+</div>
+</nav>
+<main class="max-w-[1280px] mx-auto px-8 py-10">
+<!-- Dashboard Header / Budget Tracker -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<div class="md:col-span-3 glass-card rounded-2xl p-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div>
+<h1 class="font-display-xl text-display-xl text-primary mb-2">My Fantasy Squad</h1>
+<p class="text-on-surface-variant font-body-lg">Gameweek 14 • Deadline: Sat 12 Dec 11:30</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-white rounded-xl p-4 shadow-sm border border-outline-variant flex flex-col items-center min-w-[120px]">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Budget</span>
+<span class="font-stats-num text-stats-num text-primary">£100.0m</span>
+</div>
+<div class="bg-primary-container rounded-xl p-4 shadow-lg shadow-purple-900/20 flex flex-col items-center min-w-[120px]">
+<span class="font-label-caps text-label-caps text-white/70 uppercase mb-1">Remaining</span>
+<span class="font-stats-num text-stats-num text-white">£14.5m</span>
+</div>
+<div class="bg-secondary-container rounded-xl p-4 shadow-sm border border-secondary-fixed flex flex-col items-center min-w-[120px]">
+<span class="font-label-caps text-label-caps text-on-secondary-container uppercase mb-1">Avg. Points</span>
+<span class="font-stats-num text-stats-num text-secondary">58.2</span>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-6 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-2" data-icon="stars" data-weight="fill" style="font-variation-settings: 'FILL' 1;">stars</span>
+<h3 class="font-headline-md text-headline-md text-primary">Global Rank</h3>
+<p class="font-display-xl text-display-xl text-on-surface">#1,242</p>
+<button class="mt-4 text-primary font-bold hover:underline">View Leagues</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Squad Pitch View (Selected Squad) -->
+<div class="lg:col-span-7">
+<div class="relative rounded-3xl overflow-hidden shadow-2xl pitch-gradient aspect-[4/5] md:aspect-[3/4] p-8 flex flex-col justify-between">
+<img alt="Pitch Background" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay" data-alt="overhead view of a professional green football pitch with white line markings under stadium lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH8jOFh2XbFzJ0AJBPaMJtCSOYT9cuaNpJFzTQ27nky-p_11DS2thNlOWBhvStVJIGBumzpPCe1eIQYir6ITMykToIjOSKtnsE7dwDQl8J541PD5IGT5ga1vVB-dUtq7Ot9jj4s7m-AQJECkEyittVFLdphek6omMSAayCsacgLrYM0ROJZrksJThZKvkUpvcex_6tXjTac-RYAIDMzh1C3i0ki-xc5NQitJR7Q76ddx6Oyz_-Kudj57lTuZIJFRW0-uXD1qVF1Ms"/>
+<!-- Forward Line -->
+<div class="flex justify-around items-end relative z-10 pt-8">
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="relative">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-white overflow-hidden bg-white/20 backdrop-blur-sm">
+<img class="w-full h-full object-cover" data-alt="portrait of a focused professional soccer player in a yellow kit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFApfwPJTSm15T41SrsS6L6cOjCXMF19S23P0qhwZCSVzTc2e9wAgW6-xBeT3mGW9OXY8bM_i1Nc_Z_AGuybef3VxmprPn9eMWlr2LtXDlixpzHHqZGxz_hlk1iflB2Ygs1mnRk_cgdPp05ymjiEV7k0V8yEIKBpvjnpmLY8I9iriwDbwS_wZcUH_zhS6sronE1Z0WlhwRQ2Kdy7Z_G2vF3pF9hUmLQHBms0BMwEMDm8c2PUhs-xgOb4--bO48737puwKi1Myr4GU"/>
+</div>
+<div class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold h-6 w-6 flex items-center justify-center rounded-full border-2 border-white shadow-md">C</div>
+</div>
+<div class="mt-2 bg-white px-3 py-1 rounded shadow text-center min-w-[80px]">
+<div class="font-bold text-xs">Moutouali</div>
+<div class="font-label-caps text-[10px] text-primary">12 PTS</div>
+</div>
+</div>
+<div class="flex flex-col items-center group cursor-pointer opacity-40">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-dashed border-white/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="add">add</span>
+</div>
+<div class="mt-2 bg-black/40 text-white px-3 py-1 rounded shadow text-center min-w-[80px]">
+<div class="font-bold text-xs">Add Player</div>
+</div>
+</div>
+</div>
+<!-- Midfield Line -->
+<div class="flex justify-around items-center relative z-10">
+<!-- Repetitive Player Items -->
+<div class="flex flex-col items-center">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full border-2 border-white overflow-hidden bg-white/20 backdrop-blur-sm">
+<img class="w-full h-full object-cover" data-alt="professional athlete training on grass field in green sportswear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBklhNn64SzP9zif2AZvakS_1_ygfAa2jjuHvjE6d8nQXjqkxgfCzuJx1_BB6jHMWDEIDc8-E08AzFbtnQ22QlOTxbZKgV0Cjm8zz6xXHdG5Dq-8Gl-qsEffNCENXZpFlmGaJ0hhaWbQ7xH42SzMUJsntUJ6aKjddvVvJ5qIPYT56gBfb38Z8sRPZ50vV9pDjAOkAW-BP8Ij_5HhCOl84NJfgEkYYd11TXVh5-T1h9ttxY44IpKoqKBWc0VgR7l8FQI0Ush-cz78zQ"/>
+</div>
+<div class="mt-2 bg-white px-2 py-0.5 rounded shadow text-center min-w-[70px]">
+<div class="font-bold text-[10px]">Jabrane</div>
+<div class="text-[9px] text-slate-500">8 PTS</div>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full border-2 border-white overflow-hidden bg-white/20 backdrop-blur-sm">
+<img class="w-full h-full object-cover" data-alt="footballer in action during a match wearing a red jersey" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw0mBHR_rBuwG2_f9KsVdSZJuMvrT1haTLCHVQBdjwhLvu-5m0kjg51BETIIucAw_89w9xA3ecXG48dkOrrYWLOdzZsRyCgHDS3YyxbqG-nkz1YjVWzVmOHuKeIeQKYR8Qkx5pru2B9jCGh9skmPW-g8EUJO8BCmEtxT_XoOFZ9t8hZsObGZMuao2sTsbmL6h18ErlnVoL4vyha9qDiB0TLcJYO3xVFOyviNAnJizTzyMh23R4hdkxvb1ZENdGvD_wW3KWKCbmMEk"/>
+</div>
+<div class="mt-2 bg-white px-2 py-0.5 rounded shadow text-center min-w-[70px]">
+<div class="font-bold text-[10px]">El Kaabi</div>
+<div class="text-[9px] text-slate-500">5 PTS</div>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full border-2 border-white overflow-hidden bg-white/20 backdrop-blur-sm">
+<img class="w-full h-full object-cover" data-alt="close up of a professional player face during sports event" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmwX63HUIDR-fnxq40xyj7u1ksHyAnrXC3k0vUwAiKZHgQTBe56aOIx2IXnIxV45J2Aol7wZc-sfT0dgZTVKQCMbdg7H7bsyeNdSCJbpvlH2Czo7Q6EVP5_mE5DqD_6OrK_l6bKO7Ae_RUxMykxBYR9wN6LUzxV0Yr3WThTPfv8yCvFOhiiBgOzmcC3USa0lw3tNdqn8Wsk5j1AAMEr6yuPvrSqSSQzXbEMoR79BMLP18ne19ZCzn760LlUY2Y7Qp4sqqPh5VV8j4"/>
+</div>
+<div class="mt-2 bg-white px-2 py-0.5 rounded shadow text-center min-w-[70px]">
+<div class="font-bold text-[10px]">El Hachimi</div>
+<div class="text-[9px] text-slate-500">2 PTS</div>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full border-2 border-white overflow-hidden bg-white/20 backdrop-blur-sm">
+<img class="w-full h-full object-cover" data-alt="athletic young man in sports apparel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqdckmeCVVKnLRLrudgJdv9qn7trR-5ipUEbPQTdwywtM9A0UWaIt-cMZ7JCIa-qP0xbMiYdeFm-7xxi6T-3Zw9w0jkr1hlrwtKpHCBOFhlh3MSF6xbwlDVg6yVm76EAMTzUREhuBtNfx7Cty7vK6IFfY1KPS5l0Az_Fm2rdGSKu9Jt7z0JTS9d1zTKK_znedUKT9OlDiO9bJjOrlPd_hrmvqIkwELekyf7FTsjueDFa-vcjzJMgfdSSGNAJmbtgRXhammY5ihIcc"/>
+</div>
+<div class="mt-2 bg-white px-2 py-0.5 rounded shadow text-center min-w-[70px]">
+<div class="font-bold text-[10px]">Rahimi</div>
+<div class="text-[9px] text-slate-500">14 PTS</div>
+</div>
+</div>
+</div>
+<!-- Defense Line -->
+<div class="flex justify-around items-center relative z-10">
+<div class="flex flex-col items-center"><div class="w-14 h-14 md:w-16 md:h-16 rounded-full border-2 border-white bg-white/20 backdrop-blur-sm overflow-hidden"><img class="w-full h-full object-cover" data-alt="business casual man with athletic build portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBmVK8vea68JZ9HGvTo7fuT1TvJ2kBQZvQg5S2IwtmDcybxDGyTALGsgdQ7qgad64Mi6novqHkuTFToAgiEfUuDJuI2_hkPDp0XWKGwtygYB-nsSwZEh_CBixwO2Bu9rlzV2dcVkG3MgoFJqu0o3hJSefdgkzlN1qFDltI_8uMyyf2zHswhhHg1WS1Z72gyfeLqQ_Z_5XKnoPYlmiQr_-gPBTWkkoWnX5PcyBYmKjNq8kCJHQacNeufE89MrEKC109TyzykfwUhxQ"/></div><div class="mt-2 bg-white px-2 py-0.5 rounded shadow text-center min-w-[70px]"><div class="font-bold text-[10px]">Dari</div><div class="text-[9px] text-slate-500">6 PTS</div></div></div>
+<div class="flex flex-col items-center"><div class="w-14 h-14 md:w-16 md:h-16 rounded-full border-2 border-white bg-white/20 backdrop-blur-sm overflow-hidden"><img class="w-full h-full object-cover" data-alt="determined sports athlete under stadium lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2ATlzjYgyKzKpuYuX5-jU_UCdmcwBWgd0yPgZqeJXMObwqKF0EugLABVZXcDhu0qZF9fauzkbwGJOhOqDrY_XKd8NwE8Kr1lTLb4FqvH20Bt4ZzVPFQcP4FdAty8k6kLoQBwbf1q3oHeH3MFXT_SvDfnS67zNZyZ5BE2fGnVWb8h_YgrB286oo9hT-MTLkUryVJz7ZygXGDGnDrJmUFncgAwtf1G1pNOi6OTecudn29BHlcin3Pp2pVk3ixdpdwciCJ1dgdM-DVw"/></div><div class="mt-2 bg-white px-2 py-0.5 rounded shadow text-center min-w-[70px]"><div class="font-bold text-[10px]">Bennoun</div><div class="text-[9px] text-slate-500">6 PTS</div></div></div>
+<div class="flex flex-col items-center"><div class="w-14 h-14 md:w-16 md:h-16 rounded-full border-2 border-white bg-white/20 backdrop-blur-sm overflow-hidden"><img class="w-full h-full object-cover" data-alt="man in sports jersey training outdoor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAm_DaQUyOKOzDkJ-mlThOcbA-Y4ECqyqzSSzlO5NbqMRxOfypF1GzPFrNRalFya4wc_4lHkHpIhPPP2852gjv4qOebUVvS6PVjNTczS0jyQF-NPecT9oAxrp_eDA8vMA2KYbZIERULl-MKui4-nnSoyqoRj9TwLW9zK61mkGozkf1sA5OT_BhZEdhpTEUyVrpdJnx0zkzjx8XX9nIvIQ9q9kCDehGllJ734KdS0SFe4tCLnzDoeO1PUzRQ0ScZOf5a9Ryk3mSg_Y"/></div><div class="mt-2 bg-white px-2 py-0.5 rounded shadow text-center min-w-[70px]"><div class="font-bold text-[10px]">Hadhoudi</div><div class="text-[9px] text-slate-500">4 PTS</div></div></div>
+<div class="flex flex-col items-center"><div class="w-14 h-14 md:w-16 md:h-16 rounded-full border-2 border-white bg-white/20 backdrop-blur-sm overflow-hidden"><img class="w-full h-full object-cover" data-alt="portrait of a young soccer talent" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYrlhsiYiYLvRHuRgOVPO4BfAIAZGZHdcm6KjqklvEpcAoVBqLHesB1Rb1G463vlrqPFtiy0J9_FpEdIUaw6paxQhpC8cdzMTHLm7IgLIj9-ZuKFo-8q0PvV8ZeHk3CqS0fcMu_iij0yweCNe3mZjroSdTSYzlbrAK8-NFKrdJb5F391bmIYRJc6YLKlYt2izju_TD9MOlVLpusU54VkSL4pJ3OhA57Ir0_4AsPbKrBLnKUNfYSC56m1oJrUvMTYQzKRxxktXsY6o"/></div><div class="mt-2 bg-white px-2 py-0.5 rounded shadow text-center min-w-[70px]"><div class="font-bold text-[10px]">Attiyat</div><div class="text-[9px] text-slate-500">1 PTS</div></div></div>
+</div>
+<!-- GK Line -->
+<div class="flex justify-center items-start relative z-10 pb-8">
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-white overflow-hidden bg-white/20 backdrop-blur-sm">
+<img class="w-full h-full object-cover" data-alt="goalkeeper in orange jersey preparing for a dive" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5w_ugpdkqzXbWMesSdKk3LvQHwWtBcroHLPfUyd1QP4Ov3lGeDpdxzSjTe2I4txbo6xBVHI52fLCt4givs1NqknOsC31PXZT_JQFOwOFebF7q33UcEtDUrjkh603e6zmOD-M8RsGX-j5OhqL4RcX3-sqW_IeiwlZftZhlt_BflnyFlGXf1mU7ESef7lAzZMG2MN6BRmsU14FpnKwMbnHkw4AsEMn1roxj42aW8x9wMic6iunKKU6paZQNTRkZiQ-ijdz54DU43-Y"/>
+</div>
+<div class="mt-2 bg-white px-3 py-1 rounded shadow text-center min-w-[80px]">
+<div class="font-bold text-xs">Zniti</div>
+<div class="font-label-caps text-[10px] text-primary">7 PTS</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Player Selection Panel -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="glass-card rounded-2xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md text-primary">Transfer Market</h2>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-32 font-body-md" placeholder="Search players..." type="text"/>
+</div>
+</div>
+<div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">ALL</button>
+<button class="bg-surface-container text-on-surface-variant hover:bg-primary-fixed text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-colors">GKP</button>
+<button class="bg-surface-container text-on-surface-variant hover:bg-primary-fixed text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-colors">DEF</button>
+<button class="bg-surface-container text-on-surface-variant hover:bg-primary-fixed text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-colors">MID</button>
+<button class="bg-surface-container text-on-surface-variant hover:bg-primary-fixed text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-colors">FWD</button>
+</div>
+<!-- Player List -->
+<div class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+<!-- Player Card 1 -->
+<div class="flex items-center justify-between p-4 bg-white rounded-xl border border-outline-variant hover:border-primary-fixed transition-all group shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional male profile photo for sports league" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADgi17NRjc6zRd7BpNBE2pP8JRxxIPAzOHhjNz16qzvzS_eT7o0e9zngHEM_My6PA20p0WBVTEZLgeEU7gcarV5qGpNo_UD1Jnk7KRMMEGrHXsNSpL3fUlC6senwswQu38OtUIbijcCRNLQwvBJHt5QIeVCm53k9GF9Hd1o3WGKPhlIINHE3p5W8qDFTzOa2PbInq5qyfu9-BsUyQ6rppzjxg5vU6DPjZhX8vzyG7nMuumJCRD2wWK-ms3StJyTcd6SWT-mcwl-oI"/>
+</div>
+<img alt="Raja Logo" class="absolute -bottom-1 -right-1 w-5 h-5 bg-white rounded-full p-0.5 border shadow-sm" data-alt="raja casablanca logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp3be5JP44Z8gzK_Gc447BnwQWBOEoBWTuTzKs98jJnpb857YzB3DFdQ5ceeyryygGdAY_3g_bnYeCJGSInwjZrLjC2KuhnGpITkdgcoreysHLKTGYo6mSU0uIUj6GpkIU4XMpPQY1qHa1iN50QfxeZcrQxLcFSHVieeWY8hiQhsON9SN3ISSLjXOpmAs7M9FRiy8lLEYp2p0sa88Pqpw20GspA2ySp7Ay2H3bbo73McEhBDeTs8oTgT47TAnT_elELUmrNUxXC3k"/>
+</div>
+<div>
+<h4 class="font-bold text-sm">Abdessamad Ezzalzouli</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded uppercase">MID</span>
+<span class="text-[10px] text-slate-500">Raja Club Athlétic</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="font-stats-num text-sm text-primary">£9.5m</div>
+<div class="text-[10px] text-secondary font-bold">112 PTS</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-md">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+</button>
+</div>
+</div>
+<!-- Player Card 2 -->
+<div class="flex items-center justify-between p-4 bg-white rounded-xl border border-outline-variant hover:border-primary-fixed transition-all group shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="sports player portrait looking at camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9DaKyrHY5xVztDJKmuQIbOfPwrUwil6vzTWjFRzaxKOOWkDooV-jS3E9T8vihFAQOmjJIpnC_kwXAfP5aUwcNet1khXu40Nn4eov4tcv6tc-EtMcxsr40z5ptJsfTDyt5rZjnU7SGp-0g1HDg0PXTb5DKJATNnQVpcxrbQST0jrpMWWRzI9C5eriWp6ImNKaOaGGclQ99uPx7nhuqo2HgcDCz0OsDHSM43o3A1Xuyxzw34w3_BVH_o8bnZGUxKC7lOAE4PtfjqSI"/>
+</div>
+<img alt="WAC Logo" class="absolute -bottom-1 -right-1 w-5 h-5 bg-white rounded-full p-0.5 border shadow-sm" data-alt="wydad athletic club logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6cnk3AKfuiz9GGMS3ik12RZP6OHxdTFI4ZVBdEbiaw5fg5PLaAjO6rr3bmc31ff1vfdNQN6DRW7DmiBwy9uxYIbF7RG9JzqVh-4p4QM5peLyrYV7Y9zCphxN-8fkVBCtMFHoBKj9FZbZHifnYfeAcwTk_jN5BDYhBmbSci_mI5k4FvfpTuVubtQz5RwbgH-AfZdzrhI4OiVjzY8MnoRA4NzkGin2FrIpKiu6Oky-4DqX3Tee53k7OiQMhozalzfvwF6494UwYFH8"/>
+</div>
+<div>
+<h4 class="font-bold text-sm">Aymane El Hassouni</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded uppercase">FWD</span>
+<span class="text-[10px] text-slate-500">Wydad AC</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="font-stats-num text-sm text-primary">£8.2m</div>
+<div class="text-[10px] text-secondary font-bold">89 PTS</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-md">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+</button>
+</div>
+</div>
+<!-- Player Card 3 -->
+<div class="flex items-center justify-between p-4 bg-white rounded-xl border border-outline-variant hover:border-primary-fixed transition-all group shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="focused young athlete in training jersey" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiffA8KJuC14q3kw6vigiqSt1jplbJsD-HfFk_3FINBTztEcDZiozge62yUdDXt8t0yGnIEGClutI8rbHHlHmlF6OQQV-ft246QPB3cg1tA8sO1oKsa3svnre9la_Mz2h44Lx62O04JX_9c94FZjTvesuHS6G7WpxJQ_qmLAvN7c799zM8kx-hSPzrtKTApnPQ3e9cVK59d6bwcky6n338TGZOZAR4sRBbLiWAwhjQiVQaqx45oz2dBAtKvv59eCASrWoQcNZupFo"/>
+</div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-white rounded-full flex items-center justify-center border shadow-sm">
+<span class="text-[8px] font-bold text-red-600">FAR</span>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-sm">Reda Slim</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded uppercase">MID</span>
+<span class="text-[10px] text-slate-500">AS FAR Rabat</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="font-stats-num text-sm text-primary">£7.4m</div>
+<div class="text-[10px] text-secondary font-bold">94 PTS</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-md">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+</button>
+</div>
+</div>
+<!-- Additional Players (Placeholders) -->
+<div class="flex items-center justify-between p-4 bg-white rounded-xl border border-outline-variant hover:border-primary-fixed transition-all group shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional football player portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8px9EN8nP3DCjN0k73z0LcfaDnsjWsVf0t3or4Kgoh-UPzzvtlPLHaf7zp6VKQcuavfGOAhuPuzItQTDtn0d-LOZWnGpUkGf3nsPy_MIe-jbwLogU15QuBwOROPCG76alfVgkMWrHCgbX1uhxqZLjRH2M5hmBVT011szm45EYiGc3-P2OrZQF3i1YyldWB860olxG_W6fFhOVeifneNfGUPju1ObgHvsONQin5iP24iKW46Lh1y7FgY_BXJCj5RTcmYi1OY9MkP0"/>
+</div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-white rounded-full flex items-center justify-center border shadow-sm">
+<span class="text-[8px] font-bold text-blue-600">MAS</span>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-sm">Youssef Aguerdoum</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded uppercase">DEF</span>
+<span class="text-[10px] text-slate-500">MAS Fès</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="font-stats-num text-sm text-primary">£4.5m</div>
+<div class="text-[10px] text-secondary font-bold">67 PTS</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-md">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+</button>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-4 bg-primary-container text-white rounded-2xl font-bold text-lg shadow-lg shadow-purple-900/20 active:scale-[0.98] transition-transform">Confirm Transfers</button>
+</div>
+<!-- Game Rules & Tips Card -->
+<div class="bg-purple-900 rounded-2xl p-6 text-white relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[160px]" data-icon="sports_soccer">sports_soccer</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 relative z-10">Manager's Tip</h3>
+<p class="text-sm opacity-80 leading-relaxed mb-4 relative z-10">The next gameweek deadline is approaching! Consider using your "Bench Boost" chip to maximize points from your substitutes if you have a full roster of active starters.</p>
+<a class="inline-flex items-center gap-2 text-white font-bold text-sm relative z-10 group" href="#">
+                        Read full rules
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t mt-auto bg-slate-50 border-slate-200">
+<div class="max-w-[1280px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-lg font-bold text-slate-900">Botola Pro INWI</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-sm font-inter text-slate-500 hover:text-purple-500 hover:underline" href="#">Privacy Policy</a>
+<a class="text-sm font-inter text-slate-500 hover:text-purple-500 hover:underline" href="#">Terms of Service</a>
+<a class="text-sm font-inter text-slate-500 hover:text-purple-500 hover:underline" href="#">Contact Us</a>
+<a class="text-sm font-inter text-slate-500 hover:text-purple-500 hover:underline" href="#">Press Kit</a>
+</div>
+<div class="text-sm font-inter text-slate-500">© 2024 Botola Pro INWI. All Rights Reserved.</div>
+</div>
+</footer>
+</body></html>

@@ -2,42 +2,36 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CreateTeamRequest;
-use App\Http\Requests\TransferRequest;
-use App\Services\TeamService;
+use App\Models\Team;
+use App\Services\RajaApiService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class TeamController extends Controller
 {
-    public function __construct(private readonly TeamService $teamService)
+    public function index()
     {
+        $teams = Team::with('club')
+            ->join('clubs', 'teams.club_id', '=', 'clubs.id')
+            ->orderBy('clubs.position')
+            ->select('teams.*')
+            ->get();
+
+        return view('pages.standings', compact('teams'));
     }
 
-    public function store(CreateTeamRequest $request): JsonResponse
+    public function standings(): JsonResponse
     {
-        $team = $this->teamService->createTeam(
-            $request->validated(),
-            $request->user()->id
-        );
+        $teams = Team::with('club')
+            ->join('clubs', 'teams.club_id', '=', 'clubs.id')
+            ->orderBy('clubs.position')
+            ->select('teams.*')
+            ->get();
 
-        return response()->json([
-            'message' => 'Team created successfully.',
-            'team' => $team,
-        ], 201);
+        return response()->json(['data' => $teams]);
     }
 
-    public function transfer(TransferRequest $request, Request $httpRequest, int $teamId): JsonResponse
+    public function rajaPlayers(RajaApiService $api): JsonResponse
     {
-        $team = $this->teamService->transfer(
-            $request->validated(),
-            $teamId,
-            $httpRequest->user()->id
-        );
-
-        return response()->json([
-            'message' => 'Transfer completed successfully.',
-            'team' => $team,
-        ]);
+        return response()->json(['data' => $api->getPlayers()]);
     }
 }

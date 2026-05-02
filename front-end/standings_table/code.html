@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=Lexend:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#f4d9ff",
+                      "surface-variant": "#e0e3e6",
+                      "on-primary-fixed": "#2f004b",
+                      "secondary-fixed-dim": "#88d982",
+                      "on-tertiary-container": "#ff998a",
+                      "outline-variant": "#d0c2d3",
+                      "surface-tint": "#843ab4",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#a0f399",
+                      "primary": "#4e0078",
+                      "on-primary-fixed-variant": "#6a1b9a",
+                      "on-background": "#191c1e",
+                      "on-tertiary-fixed-variant": "#930000",
+                      "tertiary-fixed-dim": "#ffb4a8",
+                      "secondary-fixed": "#a3f69c",
+                      "surface-dim": "#d8dadd",
+                      "on-surface": "#191c1e",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#2d3133",
+                      "tertiary": "#680000",
+                      "secondary": "#1b6d24",
+                      "surface-container-low": "#f2f4f7",
+                      "outline": "#7f7383",
+                      "surface-container-high": "#e6e8eb",
+                      "on-error": "#ffffff",
+                      "surface-container": "#eceef1",
+                      "on-secondary-container": "#217128",
+                      "surface-container-highest": "#e0e3e6",
+                      "on-secondary-fixed-variant": "#005312",
+                      "on-primary-container": "#da9cff",
+                      "primary-container": "#6a1b9a",
+                      "on-surface-variant": "#4d4351",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eff1f4",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#930000",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed": "#410000",
+                      "background": "#f7f9fc",
+                      "primary-fixed-dim": "#e4b5ff",
+                      "on-secondary-fixed": "#002204",
+                      "surface": "#f7f9fc",
+                      "surface-bright": "#f7f9fc",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#ffdad4",
+                      "inverse-primary": "#e4b5ff",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "gutter": "24px",
+                      "xl": "64px",
+                      "base": "8px",
+                      "md": "24px",
+                      "sm": "12px",
+                      "xs": "4px",
+                      "lg": "40px"
+              },
+              "fontFamily": {
+                      "display-xl": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-caps": ["Lexend"],
+                      "stats-num": ["Lexend"]
+              },
+              "fontSize": {
+                      "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "stats-num": ["20px", {"lineHeight": "1", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .league-table tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-white/70 dark:bg-purple-950/70 backdrop-blur-xl border-b border-white/10 dark:border-purple-800/30 shadow-xl shadow-purple-900/5 transition-all duration-300 ease-in-out">
+<nav class="flex justify-between items-center h-[72px] px-8 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-black text-purple-900 dark:text-white italic uppercase font-display-xl" href="#">Botola Pro INWI</a>
+<div class="hidden md:flex gap-6">
+<a class="font-inter tracking-tight font-medium text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors" href="#">Home</a>
+<a class="font-inter tracking-tight font-medium text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors" href="#">Fantasy</a>
+<a class="font-inter tracking-tight font-medium text-purple-600 dark:text-purple-300 border-b-2 border-purple-600 dark:border-purple-400 pb-1" href="#">Standings</a>
+<a class="font-inter tracking-tight font-medium text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors" href="#">Schedule</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-5 py-2.5 rounded-lg font-label-caps text-purple-700 dark:text-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 transition-all active:scale-95">Tickets</button>
+<button class="px-6 py-2.5 rounded-lg bg-gradient-to-r from-primary to-primary-container text-white font-label-caps shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">Live Match</button>
+</div>
+</nav>
+</header>
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-8 py-lg">
+<!-- Page Header -->
+<div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<span class="font-label-caps text-on-primary-fixed-variant mb-base inline-block uppercase tracking-widest">Season 2023/24</span>
+<h1 class="font-display-xl text-display-xl text-on-surface">League Standings</h1>
+</div>
+<div class="flex gap-sm">
+<div class="flex items-center gap-xs px-md py-sm glass-card rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="filter_list">filter_list</span>
+<span class="font-label-caps text-on-surface-variant">All Matchweeks</span>
+</div>
+<div class="flex items-center gap-xs px-md py-sm glass-card rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-caps text-on-surface-variant">Update: 12 May</span>
+</div>
+</div>
+</div>
+<!-- Standings Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md">
+<!-- Main Table Card -->
+<div class="lg:col-span-12 glass-card rounded-xl overflow-hidden shadow-2xl shadow-primary/5">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse league-table">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-md py-md font-label-caps text-on-surface-variant">Pos</th>
+<th class="px-md py-md font-label-caps text-on-surface-variant">Club</th>
+<th class="px-sm py-md font-label-caps text-on-surface-variant text-center">P</th>
+<th class="px-sm py-md font-label-caps text-on-surface-variant text-center">W</th>
+<th class="px-sm py-md font-label-caps text-on-surface-variant text-center">D</th>
+<th class="px-sm py-md font-label-caps text-on-surface-variant text-center">L</th>
+<th class="px-sm py-md font-label-caps text-on-surface-variant text-center">GF</th>
+<th class="px-sm py-md font-label-caps text-on-surface-variant text-center">GA</th>
+<th class="px-sm py-md font-label-caps text-on-surface-variant text-center">GD</th>
+<th class="px-md py-md font-label-caps text-primary font-bold text-center">Pts</th>
+<th class="px-md py-md font-label-caps text-on-surface-variant text-center">Last 5</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- CL Spots -->
+<tr class="bg-secondary-container/10 hover:bg-secondary-container/20 transition-colors">
+<td class="px-md py-md"><div class="w-8 h-8 flex items-center justify-center rounded-full bg-secondary-container text-on-secondary-container font-stats-num text-stats-num">1</div></td>
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-white p-1.5 shadow-sm border border-outline-variant/20">
+<img alt="Raja CA Logo" class="w-full h-full object-contain" data-alt="professional minimalist football club crest for Raja CA with eagle symbol in green and white colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEPB_6SNwo2Txl7WiGc91E0hqlqxrBnScmr91GbwZNAE4YKMTMaEytaZZJ_TY1ulMX5KInLthGHP0Vx29WRCSQPWk4dR0eCYKDRe0b3MMBYvHD-5WtRDqeqPPo_xdRcfWLzOemh5aww-lM0tF51aUlFVGjCwX84HUhNaiuVMPDJf0NPvkXhmYdXUtHAOp5rNynYJPjKVTcEChRp7xayrViqNv1n5kmrLEvkUaWETLNnbDB7FG_0wRC7wdWwN8tiuthVVWcRMh4kLE"/>
+</div>
+<span class="font-headline-md text-body-lg font-bold">Raja CA</span>
+</div>
+</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">26</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">18</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">8</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">0</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">42</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">13</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface text-secondary">+29</td>
+<td class="px-md py-md text-center font-stats-num text-stats-num text-primary">62</td>
+<td class="px-md py-md">
+<div class="flex gap-xs justify-center">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</td>
+</tr>
+<tr class="bg-secondary-container/5 hover:bg-secondary-container/10 transition-colors">
+<td class="px-md py-md"><div class="w-8 h-8 flex items-center justify-center rounded-full bg-secondary-container/50 text-on-secondary-container font-stats-num text-stats-num">2</div></td>
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-white p-1.5 shadow-sm border border-outline-variant/20">
+<img alt="AS FAR Logo" class="w-full h-full object-contain" data-alt="professional minimalist football club crest for AS FAR with crown and military star elements in red and black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEpR7TKEUW-SZ2te4uK-eds099BcylePzhIXHaDzPV0gWZge0lAQSxar02dwoE959eU9eFIf3nXdX-WtQ7_NTR1ygE2RCLyOl9HB6SCUo1Cd9s94-JzQMsHVM2adLkcpc2qzANoWKez0zx2LrrnPvFdgVGIsO7Vp5YAsWoQFkaZq74B_18Z995wOqwm4ewNUaGdABSD9vEHl6jy-Q1LjqFhJckcwQUSSFE1ewcI_eFSSge5V0RwQmdZMK1tRNaHlsjwc1sLSgIG0Q"/>
+</div>
+<span class="font-headline-md text-body-lg font-bold">AS FAR</span>
+</div>
+</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">26</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">19</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">4</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">3</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">54</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">18</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface text-secondary">+36</td>
+<td class="px-md py-md text-center font-stats-num text-stats-num text-primary">61</td>
+<td class="px-md py-md">
+<div class="flex gap-xs justify-center">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</td>
+</tr>
+<!-- CAF Spot -->
+<tr class="bg-primary-fixed/5 hover:bg-primary-fixed/10 transition-colors">
+<td class="px-md py-md"><div class="w-8 h-8 flex items-center justify-center rounded-full bg-primary-fixed text-on-primary-fixed font-stats-num text-stats-num">3</div></td>
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-white p-1.5 shadow-sm border border-outline-variant/20">
+<img alt="RS Berkane Logo" class="w-full h-full object-contain" data-alt="professional minimalist football club crest for RS Berkane with orange and black shield design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsPqFHSIVoB8Beembl6PIs4fDiEQo6MdS8FBeOW9qo89XsbYZCxAm-aDmK7egJyVhmRkcT2KQzyOB1pngkJBMmNbgV7PR3swVQYIqOPJ1fDigDakycucaWOJnrcQsTAAia6X6oz1NiOwaYHaa_Mzydy51JRSl2CqQ1Iy5GF2_RnwRRAyXhdqn67yAjDA0JW9RDCW_JLcu_1EGwmLkpeXmQdUPwImBeIdtSdAk5KteZqETvffoln_jN-3iey23uAunIjgEAvxqGXJg"/>
+</div>
+<span class="font-headline-md text-body-lg font-bold">RS Berkane</span>
+</div>
+</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">26</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">12</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">10</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">4</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">32</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">16</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface text-secondary">+16</td>
+<td class="px-md py-md text-center font-stats-num text-stats-num text-primary">46</td>
+<td class="px-md py-md">
+<div class="flex gap-xs justify-center">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</td>
+</tr>
+<!-- Mid Table -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-md py-md"><div class="w-8 h-8 flex items-center justify-center font-stats-num text-stats-num">4</div></td>
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-white p-1.5 shadow-sm border border-outline-variant/20">
+<img alt="Wydad AC Logo" class="w-full h-full object-contain" data-alt="professional minimalist football club crest for Wydad AC with crescent moon and star in red and white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfYLoegWSKJX3dkFSm6kuTjz0gdZbf9LsVWPDeGXc8kntyZNj53LF5t5UEyWN2rqNChNXYzBQc9mnsHreESon1FOdeTl5LE8K6Z-HRRBwrsPLM7N8P964epxHGmYUKbjjf5cwuoAImmliDfGsd7LfhFzJ4ez-oabwo0oUDD8GiNDbYiE3JoBPtR9ZZ4GG5ytMN1k9kcmuHEQxmH6YlU8fMdIXMAZnSlKaFOhaRaimgToDHqnEUZeQEoGgo-Bw3l_4gF76n5T2oXEQ"/>
+</div>
+<span class="font-headline-md text-body-lg font-bold">Wydad AC</span>
+</div>
+</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">26</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">11</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">8</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">7</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">28</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">22</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface text-secondary">+6</td>
+<td class="px-md py-md text-center font-stats-num text-stats-num text-primary">41</td>
+<td class="px-md py-md">
+<div class="flex gap-xs justify-center">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-md py-md"><div class="w-8 h-8 flex items-center justify-center font-stats-num text-stats-num">5</div></td>
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-white p-1.5 shadow-sm border border-outline-variant/20">
+<img alt="Fath US Logo" class="w-full h-full object-contain" data-alt="professional minimalist football club crest for Fath US with circular design in red and white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdJ4bBuU9wVPSwAHVpKRF1PZGVtpUDHoKpt2rZxSis4fe4KfRJlGpICEsuhYxFKeOZd5SntMxw2j3HcYO4ixWzDfcNfyObqw5Ouj5gBzsllsTfJ7mH4-79RPPIYKRRT7xKh2HzsAGT3AxUM9PWfKW-zj5AstayGAGvAYRtKPoGHJSg-VD9x9lvkAsiy4UqrHiZ5_XYrcmCFpmBzFQofKPSOh2Rzk2LIYF75sNn7j0vp6olaeFZcGY1F8jzryT_47mh9DPSlzWqVW8"/>
+</div>
+<span class="font-headline-md text-body-lg font-bold">Fath US</span>
+</div>
+</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">26</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">10</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">9</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">7</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">26</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">21</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface text-secondary">+5</td>
+<td class="px-md py-md text-center font-stats-num text-stats-num text-primary">39</td>
+<td class="px-md py-md">
+<div class="flex gap-xs justify-center">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</td>
+</tr>
+<!-- Spacing Row -->
+<tr class="h-12 bg-surface-container-lowest">
+<td class="px-md py-xs text-center" colspan="11"><span class="font-label-caps text-outline text-[10px] uppercase tracking-[0.2em]">League Mid-Zone</span></td>
+</tr>
+<!-- Relegation Zone -->
+<tr class="bg-error-container/5 hover:bg-error-container/10 transition-colors">
+<td class="px-md py-md"><div class="w-8 h-8 flex items-center justify-center rounded-full bg-error-container text-on-error-container font-stats-num text-stats-num">15</div></td>
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-white p-1.5 shadow-sm border border-outline-variant/20">
+<img alt="MC Oujda Logo" class="w-full h-full object-contain" data-alt="professional minimalist football club crest for MC Oujda in green and white colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7go_Nj-e9jtKkTrInXZwu9fTRv3BCTFuFIyzCKTCNv-jHPd3vZdORyCxFITJWq-RnhyuY7aEPv_KDuOmTG9T7uNh8Hm-sBaLjAtL6yuUi3WvPiSdztFPJb1igjCffyyOOIoxAl53RSvVBbjrT6YMYY9w4n787EBHrWUyDOaRVKpm_eJaLZSwgFIiHy5bxOoKqfSW9NcNjRB8MDyl32uWNVLwau7SbUofa4FyHTufFe7xufeMOAQ2TnkZ3gVgxFhh8ybfqQucxFa4"/>
+</div>
+<span class="font-headline-md text-body-lg font-bold">MC Oujda</span>
+</div>
+</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">26</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">5</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">9</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">12</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">19</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">36</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface text-error">-17</td>
+<td class="px-md py-md text-center font-stats-num text-stats-num text-primary">24</td>
+<td class="px-md py-md">
+<div class="flex gap-xs justify-center">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+</div>
+</td>
+</tr>
+<tr class="bg-error-container/10 hover:bg-error-container/20 transition-colors border-b-0">
+<td class="px-md py-md"><div class="w-8 h-8 flex items-center justify-center rounded-full bg-error text-on-error font-stats-num text-stats-num">16</div></td>
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-white p-1.5 shadow-sm border border-outline-variant/20">
+<img alt="Youssoufia Berrechid Logo" class="w-full h-full object-contain" data-alt="professional minimalist football club crest for Youssoufia Berrechid in red and white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEQYCPf3Klc4LrLbt3cIzLP9utnU6EX5ivo9Z9RbfklOSg9VlJZYU_RPcy4dk9kPdOfpfPDFCx5iu1i1Ds9CFQGuYn8Z45cQ0vzJAZQBqVN-NFmN1RXbzOY8g9bj1XZvSnS6ku6HVj_Y1vnJby4UKV-49lZ3vh7KogZ651vfUy3-os0-ElMwYhYXdYd-CyPGXfcel-DAhAtodRdVyvX9y32HLFcpTB64TdavfWftPNy9q2AcxszRTwH09PEX1xwrInmekZg7W4_D4"/>
+</div>
+<span class="font-headline-md text-body-lg font-bold">CAY Berrechid</span>
+</div>
+</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">26</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">4</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">8</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">14</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">18</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface">41</td>
+<td class="px-sm py-md text-center font-stats-num text-on-surface text-error">-23</td>
+<td class="px-md py-md text-center font-stats-num text-stats-num text-primary">20</td>
+<td class="px-md py-md">
+<div class="flex gap-xs justify-center">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Legends & Stats Bento Cards -->
+<div class="lg:col-span-4 glass-card rounded-xl p-md flex flex-col gap-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Qualification</h3>
+<div class="space-y-sm">
+<div class="flex items-center gap-md">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<span class="text-body-md text-on-surface-variant">CAF Champions League</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-3 h-3 rounded-full bg-primary-fixed"></div>
+<span class="text-body-md text-on-surface-variant">CAF Confederations Cup</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<span class="text-body-md text-on-surface-variant">Relegation to Botola 2</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 glass-card rounded-xl p-md flex flex-col justify-center items-center text-center">
+<span class="font-label-caps text-on-surface-variant uppercase mb-xs">Top Scorer</span>
+<div class="relative mb-sm">
+<div class="w-20 h-20 rounded-full border-2 border-primary p-1">
+<img alt="Player Portrait" class="w-full h-full rounded-full object-cover" data-alt="professional portrait of a football player in a green jersey with a determined expression, stadium lighting background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHJQTOzE7y_1SSs0P4eXpR0fvGUhRgJQGP6BkKpbBg2LG55MCLR_dvBkNK0XbCPxA3y5srdQtCm50VgQ52n-KP7yUqFZvgwMMmZCffiQdzJKwGj5QF8c5NJEPJjWiQYSOudhInm1XUkbsY2OVWbkR5HP36sWW80NHUvip_mTQXC65tBUbul6IB5ZLBB4j37a8iySoik5P4vrnrnrEfc7BSXaN0FDyrhEkOWQknS9eHTcujysAN5lvsh3E3mYFsug35zhHm2G4edTA"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white text-[10px] px-2 py-0.5 rounded-full font-bold">14 Goals</div>
+</div>
+<h4 class="font-headline-md text-body-lg">Soufiane Rahimi</h4>
+<p class="text-sm text-on-surface-variant">Raja Club Athletic</p>
+</div>
+<div class="lg:col-span-4 glass-card rounded-xl p-md flex flex-col justify-center">
+<div class="flex justify-between items-center mb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Next Big Match</h3>
+<span class="px-2 py-1 bg-error text-white text-[10px] font-bold rounded uppercase animate-pulse">Live</span>
+</div>
+<div class="flex items-center justify-between gap-md">
+<div class="flex flex-col items-center gap-xs flex-1">
+<img alt="Team A" class="w-10 h-10" data-alt="Raja CA logo crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfLKaLrDs25DUPorLRwO0hptYYg3PbijUJJsbn206jsxJOVOKKotsWXzSsLCwuMl4hH9xygL8_Xg34kEvkNOz9aDb3L02ctsmnr2EBCCQ9ebj6rumOLuUQDopAdeQqqPqZNZkZjsx7WpiDRfQmujYIIcW0CMckZI_7tcf0M6G9PY-OSzviRgzz-mWP9QM7G-Z6mtru0H9TK-m6ULWsNUtoROFYUur0aRSeMae7GzjaauP6rHLnCju0QM7Hw3h6XmvUHsLvf_Ftc68"/>
+<span class="font-label-caps text-[10px]">RCA</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-stats-num text-display-xl">21:00</span>
+<span class="text-[10px] text-outline font-bold">TODAY</span>
+</div>
+<div class="flex flex-col items-center gap-xs flex-1">
+<img alt="Team B" class="w-10 h-10" data-alt="AS FAR logo crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0y08bvoZy2XxNKE5QXJnAcUs2kNLoSiRReslyenrjfM0k65D3j74wqbreNKrl8A-gffWAF3XQJShSwJn5va1RfYgu-IoRjJm1AVfpa-yk4uKbmmNoZqhJnEV10bHUr9hdZOoYwbZvDQeD4fYZRSGW0_pcZmfBKw_woiyqB7-KG8C-am68Ht9Fqp-2SoFy8Xwp2HhsaGDD8qWSPHTmmPX0OpmfYdKiaeXRKPgnNZxCymm8ro4-Rw2ECHY1yUpf2E1CxdvOJpo3stc"/>
+<span class="font-label-caps text-[10px]">FAR</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t mt-auto bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800">
+<div class="max-w-[1280px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="text-lg font-bold text-slate-900 dark:text-white font-display-xl">Botola Pro INWI</span>
+<p class="text-sm font-inter text-slate-500 dark:text-slate-400">© 2024 Botola Pro INWI. All Rights Reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-sm font-inter text-slate-500 dark:text-slate-400 hover:text-purple-500 hover:underline transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm font-inter text-slate-500 dark:text-slate-400 hover:text-purple-500 hover:underline transition-colors" href="#">Terms of Service</a>
+<a class="text-sm font-inter text-slate-500 dark:text-slate-400 hover:text-purple-500 hover:underline transition-colors" href="#">Contact Us</a>
+<a class="text-sm font-inter text-slate-500 dark:text-slate-400 hover:text-purple-500 hover:underline transition-colors" href="#">Press Kit</a>
+</div>
+</div>
+</footer>
+</body></html>

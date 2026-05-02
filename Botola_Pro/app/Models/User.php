@@ -52,9 +52,9 @@ class User extends Authenticatable
         ];
     }
 
-    public function team(): HasOne
+    public function fantasyTeam(): HasOne
     {
-        return $this->hasOne(Team::class);
+        return $this->hasOne(FantasyTeam::class);
     }
 
     public function orders(): HasMany

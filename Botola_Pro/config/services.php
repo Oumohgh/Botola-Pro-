@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'sportmonks' => [
+        'token' => env('SPORTMONKS_API_TOKEN'),
+        'team_id' => (int) env('SPORTMONKS_RAJA_TEAM_ID', 306),
+    ],
+
 ];
